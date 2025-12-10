@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleHub | Modern Clothing Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #8b5cf6;
+            --accent: #10b981;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .category-card {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-card:hover .category-img {
+            transform: scale(1.1);
+        }
+        
+        .category-img {
+            transition: transform 0.5s ease;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-img {
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-new {
+            background-color: #10b981;
+            color: white;
+        }
+        
+        .badge-sale {
+            background-color: #ef4444;
+            color: white;
+        }
+        
+        .badge-popular {
+            background-color: #f59e0b;
+            color: white;
+        }
+        
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 12px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .price-original {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f3f4f6;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .quantity-btn:hover {
+            background-color: #e5e7eb;
+        }
+        
+        .cart-item-remove {
+            color: #9ca3af;
+            transition: color 0.2s ease;
+        }
+        
+        .cart-item-remove:hover {
+            color: #ef4444;
+        }
+        
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .color-option {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+        
+        .color-option.active {
+            border-color: #000;
+            transform: scale(1.1);
+        }
+        
+        .size-option {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .size-option.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .size-option.disabled {
+            background-color: #f3f4f6;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="sticky-header">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-tshirt text-white text-xl"></i>
+                    </div>
+                    <h1 class="font-heading text-2xl font-bold text-gray-900">Style<span class="text-blue-600">Hub</span></h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <div class="dropdown relative">
+                        <button class="flex items-center space-x-1 text-gray-700 hover:text-blue-600 font-medium">
+                            <span>Shop</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-white shadow-xl rounded-lg py-2 z-50">
+                            <a href="#men" class="block px-4 py-2 hover:bg-gray-100">Men's Clothing</a>
+                            <a href="#women" class="block px-4 py-2 hover:bg-gray-100">Women's Clothing</a>
+                            <a href="#accessories" class="block px-4 py-2 hover:bg-gray-100">Accessories</a>
+                            <a href="#sale" class="block px-4 py-2 hover:bg-gray-100 text-red-600 font-medium">Sale</a>
+                        </div>
+                    </div>
+                    <a href="#new" class="text-gray-700 hover:text-blue-600 font-medium">New Arrivals</a>
+                    <a href="#bestsellers" class="text-gray-700 hover:text-blue-600 font-medium">Bestsellers</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+                </nav>
+                
+                <!-- Right Side Actions -->
+                <div class="flex items-center space-x-6">
+                    <!-- Search -->
+                    <button id="searchBtn" class="hidden lg:block text-gray-700 hover:text-blue-600">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                    
+                    <!-- User Account -->
+                    <button id="accountBtn" class="hidden lg:block text-gray-700 hover:text-blue-600">
+                        <i class="fas fa-user text-xl"></i>
+                    </button>
+                    
+                    <!-- Wishlist -->
+                    <button id="wishlistBtn" class="relative text-gray-700 hover:text-blue-600">
+                        <i class="fas fa-heart text-xl"></i>
+                        <span id="wishlistCount" class="cart-count">3</span>
+                    </button>
+                    
+                    <!-- Shopping Cart -->
+                    <button id="cartBtn" class="relative text-gray-700 hover:text-blue-600">
+                        <i class="fas fa-shopping-bag text-xl"></i>
+                        <span id="cartCount" class="cart-count">2</span>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="lg:hidden text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div id="searchBar" class="hidden lg:block py-4 border-t border-gray-200">
+                <div class="relative">
+                    <input type="text" placeholder="Search for products, brands, and categories..." 
+                           class="w-full bg-gray-100 border border-gray-300 rounded-full py-3 px-6 pl-12 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700">
+                        Search
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed inset-y-0 left-0 w-64 bg-white shadow-2xl z-50 lg:hidden">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-8">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-tshirt text-white"></i>
+                        </div>
+                        <h2 class="font-heading text-xl font-bold">StyleHub</h2>
+                    </div>
+                    <button id="closeMobileMenu" class="text-gray-500">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                
+                <nav class="space-y-4">
+                    <div class="border-b pb-4">
+                        <h3 class="font-bold text-gray-900 mb-2">Categories</h3>
+                        <div class="space-y-2">
+                            <a href="#men" class="block text-gray-600 hover:text-blue-600">Men's Clothing</a>
+                            <a href="#women" class="block text-gray-600 hover:text-blue-600">Women's Clothing</a>
+                            <a href="#accessories" class="block text-gray-600 hover:text-blue-600">Accessories</a>
+                            <a href="#sale" class="block text-red-600 hover:text-red-700 font-medium">Sale</a>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <a href="#new" class="block text-gray-600 hover:text-blue-600">New Arrivals</a>
+                        <a href="#bestsellers" class="block text-gray-600 hover:text-blue-600">Bestsellers</a>
+                        <a href="#about" class="block text-gray-600 hover:text-blue-600">About Us</a>
+                        <a href="#contact" class="block text-gray-600 hover:text-blue-600">Contact</a>
+                    </div>
+                    
+                    <div class="pt-4 border-t">
+                        <a href="#" class="block text-gray-600 hover:text-blue-600 mb-2">
+                            <i class="fas fa-user mr-2"></i>My Account
+                        </a>
+                        <a href="#" class="block text-gray-600 hover:text-blue-600">
+                            <i class="fas fa-heart mr-2"></i>Wishlist (3)
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-20 lg:py-32">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl animate-fade-in">
+                <span class="badge bg-white text-blue-600 mb-4">Summer Collection 2023</span>
+                <h1 class="font-heading text-4xl lg:text-6xl font-bold mb-6">New Season, New <span class="text-blue-400">Style</span></h1>
+                <p class="text-xl lg:text-2xl mb-8 text-gray-200">Discover our latest collection of premium clothing designed for comfort and style.</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#shop-men" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-lg text-lg transition transform hover:scale-105 text-center">
+                        Shop Men's
+                    </a>
+                    <a href="#shop-women" class="bg-transparent border-2 border-white hover:bg-white/20 text-white font-bold py-4 px-8 rounded-lg text-lg transition text-center">
+                        Shop Women's
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-heading text-3xl lg:text-4xl font-bold mb-4">Shop by Category</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">Find exactly what you're looking for in our carefully curated collections</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Category 1 -->
+                <a href="#men" class="category-card bg-gray-100 rounded-2xl overflow-hidden">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Men's Clothing" 
+                             class="category-img w-full">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h3 class="text-2xl font-bold mb-1">Men's Wear</h3>
+                            <p class="text-gray-200">Shop Now →</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Category 2 -->
+                <a href="#women" class="category-card bg-gray-100 rounded-2xl overflow-hidden">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Women's Clothing" 
+                             class="category-img w-full">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h3 class="text-2xl font-bold mb-1">Women's Wear</h3>
+                            <p class="text-gray-200">Shop Now →</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Category 3 -->
+                <a href="#accessories" class="category-card bg-gray-100 rounded-2xl overflow-hidden">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Accessories" 
+                             class="category-img w-full">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h3 class="text-2xl font-bold mb-1">Accessories</h3>
+                            <p class="text-gray-200">Shop Now →</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Category 4 -->
+                <a href="#sale" class="category-card bg-gray-100 rounded-2xl overflow-hidden">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Sale" 
+                             class="category-img w-full">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h3 class="text-2xl font-bold mb-1">Sale</h3>
+                            <p class="text-gray-200">Up to 50% Off →</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="new" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row justify-between items-center mb-12">
+                <div>
+                    <h2 class="font-heading text-3xl lg:text-4xl font-bold mb-2">New Arrivals</h2>
+                    <p class="text-gray-600">Fresh styles just added to our collection</p>
+                </div>
+                
+                <div class="flex space-x-4 mt-4 lg:mt-0">
+                    <button class="filter-btn bg-white border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50 active" data-filter="all">
+                        All
+                    </button>
+                    <button class="filter-btn bg-white border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50" data-filter="men">
+                        Men's
+                    </button>
+                    <button class="filter-btn bg-white border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50" data-filter="women">
+                        Women's
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Products will be loaded dynamically -->
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#shop-all" class="inline-flex items-center text-blue-600 font-bold text-lg hover:text-blue-700">
+                    View All Products
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bestsellers -->
+    <section id="bestsellers" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-heading text-3xl lg:text-4xl font-bold mb-4">Customer Favorites</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">Top-rated products loved by our customers</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Bestseller 1 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Classic White Shirt" 
+                             class="product-img w-full">
+                        <div class="absolute top-4 right-4">
+                            <span class="badge badge-popular">Bestseller</span>
+                        </div>
+                        <button class="quick-view-btn absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white text-gray-800 px-4 py-2 rounded-full opacity-0 transition-opacity duration-300 hover:bg-gray-100">
+                            Quick View
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="font-bold text-lg">Classic White Shirt</h3>
+                                <p class="text-gray-500 text-sm">Premium Cotton</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-lg">$49.99</p>
+                                <div class="flex text-yellow-500 text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span class="text-gray-500 ml-1">(128)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-4">
+                            <div class="flex space-x-2">
+                                <div class="color-option bg-white border border-gray-300 active"></div>
+                                <div class="color-option bg-blue-900"></div>
+                                <div class="color-option bg-gray-800"></div>
+                            </div>
+                            <button class="add-to-cart bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition" 
+                                    data-id="101" data-name="Classic White Shirt" data-price="49.99">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bestseller 2 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Denim Jacket" 
+                             class="product-img w-full">
+                        <div class="absolute top-4 right-4">
+                            <span class="badge badge-popular">Bestseller</span>
+                        </div>
+                        <button class="quick-view-btn absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white text-gray-800 px-4 py-2 rounded-full opacity-0 transition-opacity duration-300 hover:bg-gray-100">
+                            Quick View
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="font-bold text-lg">Vintage Denim Jacket</h3>
+                                <p class="text-gray-500 text-sm">Distressed Denim</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-lg">$89.99</p>
+                                <div class="flex text-yellow-500 text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span class="text-gray-500 ml-1">(94)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-4">
+                            <div class="flex space-x-2">
+                                <div class="color-option bg-blue-900 active"></div>
+                                <div class="color-option bg-black"></div>
+                            </div>
+                            <button class="add-to-cart bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition" 
+                                    data-id="102" data-name="Vintage Denim Jacket" data-price="89.99">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bestseller 3 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Summer Dress" 
+                             class="product-img w-full">
+                        <div class="absolute top-4 right-4">
+                            <span class="badge badge-popular">Bestseller</span>
+                            <span class="badge badge-sale ml-1">Sale</span>
+                        </div>
+                        <button class="quick-view-btn absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white text-gray-800 px-4 py-2 rounded-full opacity-0 transition-opacity duration-300 hover:bg-gray-100">
+                            Quick View
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="font-bold text-lg">Floral Summer Dress</h3>
+                                <p class="text-gray-500 text-sm">Lightweight Fabric</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-lg">$64.99</p>
+                                <p class="text-gray-500 text-sm price-original">$79.99</p>
+                                <div class="flex text-yellow-500 text-sm">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span class="text-gray-500 ml-1">(216)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-4">
+                            <div class="flex space-x-2">
+                                <div class="color-option bg-red-100 active"></div>
+                                <div class="color-option bg-blue-100"></div>
+                                <div class="color-option bg-yellow-100"></div>
+                            </div>
+                            <button class="add-to-cart bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition" 
+                                    data-id="103" data-name="Floral Summer Dress" data-price="64.99">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="py-16 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <div class="lg:w-1/2 mb-8 lg:mb-0">
+                    <h2 class="font-heading text-3xl lg:text-4xl font-bold mb-4">Summer Sale Up to 50% Off</h2>
+                    <p class="text-xl mb-6 text-blue-100">Don't miss out on our biggest sale of the season. Limited time offer!</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-center bg-white/20 rounded-lg p-4">
+                            <p class="text-3xl font-bold">05</p>
+                            <p class="text-sm">Days</p>
+                        </div>
+                        <div class="text-center bg-white/20 rounded-lg p-4">
+                            <p class="text-3xl font-bold">18</p>
+                            <p class="text-sm">Hours</p>
+                        </div>
+                        <div class="text-center bg-white/20 rounded-lg p-4">
+                            <p class="text-3xl font-bold">42</p>
+                            <p class="text-sm">Minutes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 lg:pl-12">
+                    <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Sale Banner" 
+                         class="rounded-2xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-gray-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="font-heading text-3xl lg:text-4xl font-bold mb-4">Stay in Style</h2>
+                <p class="text-gray-300 text-lg mb-8">Subscribe to our newsletter and be the first to know about new arrivals, exclusive offers, and style tips.</p>
+                
+                <form class="flex flex-col sm:flex-row gap-4">
+                    <input type="email" 
+                           placeholder="Your email address" 
+                           class="flex-grow bg-gray-800 border border-gray-700 rounded-lg py-3 px-6 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition">
+                        Subscribe
+                    </button>
+                </form>
+                <p class="text-gray-400 text-sm mt-4">By subscribing, you agree to our Privacy Policy and consent to receive updates.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-tshirt text-white"></i>
+                        </div>
+                        <h2 class="font-heading text-2xl font-bold">Style<span class="text-blue-400">Hub</span></h2>
+                    </div>
+                    <p class="text-gray-400 mb-6">Your destination for modern, stylish clothing. Quality fabrics, timeless designs, and exceptional comfort.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#new" class="text-gray-400 hover:text-white">New Arrivals</a></li>
+                        <li><a href="#bestsellers" class="text-gray-400 hover:text-white">Bestsellers</a></li>
+                        <li><a href="#sale" class="text-gray-400 hover:text-white">Sale</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Customer Service</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Shipping Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Returns & Exchanges</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Size Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Contact Info</h3>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-3 mt-1"></i>
+                            <span>123 Fashion Street, New York, NY 10001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3"></i>
+                            <span>(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3"></i>
+                            <span>hello@stylehub.com</span>
+                        </li>
+                    </
